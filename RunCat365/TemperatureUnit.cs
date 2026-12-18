@@ -13,7 +13,6 @@
 //    limitations under the License.
 
 using RunCat365.Properties;
-using System.Globalization;
 
 namespace RunCat365
 {
@@ -26,7 +25,7 @@ namespace RunCat365
 
     internal static class TemperatureUnitExtension
     {
-        private static readonly TemperatureUnit systemDefault = DetectSystemDefault();
+        private static readonly TemperatureUnit systemDefault = TemperatureUnit.Celsius;
 
         internal static string GetLocalizedString(this TemperatureUnit unit)
         {
@@ -42,20 +41,6 @@ namespace RunCat365
         internal static TemperatureUnit Resolve(this TemperatureUnit unit)
         {
             return unit == TemperatureUnit.System ? systemDefault : unit;
-        }
-
-        private static TemperatureUnit DetectSystemDefault()
-        {
-            try
-            {
-                return new RegionInfo(CultureInfo.CurrentCulture.Name).IsMetric
-                    ? TemperatureUnit.Celsius
-                    : TemperatureUnit.Fahrenheit;
-            }
-            catch (ArgumentException)
-            {
-                return TemperatureUnit.Celsius;
-            }
         }
     }
 }
