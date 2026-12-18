@@ -17,6 +17,15 @@
 
 `C#` `Win32` `.NET 9.0` `Visual Studio` `RunCat`
 
+## Download this fork
+
+This fork shows the temperature in Celsius by default, whatever the Windows region. Fahrenheit is still selectable in the menu.
+
+1. Download `RunCat365-3.6.1-win-x64.zip` from the [latest release](https://github.com/ducyb294/RunCat365/releases/latest).
+2. Unzip it and run `RunCat 365.exe`.
+
+The build is for Windows x64, needs no .NET installation and is not signed, so Windows may show a warning on first launch. The Microsoft Store version below is the original app and does not include this change.
+
 ## Demo
 
 <img src="./docs/images/demo.gif" width="600" height="200" alt="demo" />
